@@ -1,0 +1,92 @@
+{
+  "generatedAt": "2026-12-29T04:00:00Z",
+  "nextScheduledSync": "2027-01-03T04:00:00Z",
+  "scheduleCron": "0 4 * * 0 (Sundays 04:00 UTC)",
+  "datasetMode": "baseline_snapshot",
+  "note": "Baseline snapshot covering the top 500 Canadian municipalities. Municipal open-data portal endpoints and Statistics Canada tables are wired into scripts/ingest-weekly.mjs for weekly automated updates.",
+  "totalCitiesTracked": 500,
+  "citiesWithPointFeeds": 94,
+  "citiesAggregateOnly": 406,
+  "sources": [
+    {
+      "id": "tps",
+      "name": "Toronto Police Service Open Data",
+      "coverage": "Toronto (158 neighbourhoods)",
+      "apiType": "ArcGIS REST FeatureServer",
+      "granularity": "Intersection / Neighbourhood",
+      "lastSynced": "2026-12-29T04:00:00Z",
+      "status": "active",
+      "url": "https://data.tps.ca/"
+    },
+    {
+      "id": "ops",
+      "name": "Ottawa Police Community Safety Portal",
+      "coverage": "Ottawa",
+      "apiType": "ArcGIS REST FeatureServer",
+      "granularity": "Geomasked Intersection",
+      "lastSynced": "2026-12-29T04:00:00Z",
+      "status": "active",
+      "url": "https://data.ottawapolice.ca/"
+    },
+    {
+      "id": "spvm",
+      "name": "Montréal SPVM — Actes criminels",
+      "coverage": "Montréal (PDQ sectors)",
+      "apiType": "CKAN DataStore API / CSV",
+      "granularity": "Intersection",
+      "lastSynced": "2026-12-29T04:00:00Z",
+      "status": "active",
+      "url": "https://donnees.montreal.ca/"
+    },
+    {
+      "id": "calgary",
+      "name": "Open Calgary Crime Statistics",
+      "coverage": "Calgary",
+      "apiType": "Socrata Open Data API",
+      "granularity": "Community District",
+      "lastSynced": "2026-12-29T04:00:00Z",
+      "status": "active",
+      "url": "https://data.calgary.ca/"
+    },
+    {
+      "id": "eps",
+      "name": "Edmonton Police Service Portal",
+      "coverage": "Edmonton",
+      "apiType": "ArcGIS / Socrata",
+      "granularity": "Neighbourhood / Block",
+      "lastSynced": "2026-12-29T04:00:00Z",
+      "status": "active",
+      "url": "https://communitysafetydataportal.edmontonpolice.ca/"
+    },
+    {
+      "id": "vpd",
+      "name": "Vancouver Police GeoDASH",
+      "coverage": "Vancouver",
+      "apiType": "Open Data CSV / GeoJSON",
+      "granularity": "100-Block (Geomasked)",
+      "lastSynced": "2026-12-29T04:00:00Z",
+      "status": "active",
+      "url": "https://geodata.vpd.ca/"
+    },
+    {
+      "id": "statcan-177",
+      "name": "Statistics Canada Table 35-10-0177-01",
+      "coverage": "Canada, Provinces, Territories & CMAs",
+      "apiType": "StatCan WDS CSV",
+      "granularity": "CMA / Aggregate Only (Non-Corroborated)",
+      "lastSynced": "2026-12-29T04:00:00Z",
+      "status": "aggregate_only",
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3510017701"
+    },
+    {
+      "id": "statcan-180",
+      "name": "Statistics Canada Table 35-10-0180-01",
+      "coverage": "Municipal Police & RCMP Detachments",
+      "apiType": "StatCan WDS CSV",
+      "granularity": "Detachment / Aggregate Only (Non-Corroborated)",
+      "lastSynced": "2026-12-29T04:00:00Z",
+      "status": "aggregate_only",
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3510018001"
+    }
+  ]
+}

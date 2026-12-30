@@ -1,0 +1,52 @@
+name: Weekly Crime Data Sync & Cloudflare Deploy
+
+on:
+  schedule:
+    # Runs every Sunday at 04:00 UTC
+    - cron: '0 4 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run weekly ingestion pipeline
+        run: node scripts/ingest-weekly.mjs
+
+      - name: Build static site for Cloudflare Pages
+        run: npm run build
+
+      - name: Commit updated data snapshot (if changed)
+        run: |
+          if [ -n "$(git status --porcelain public/data)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add public/data
+            git commit -m "chore(data): weekly Canadian violent crime snapshot update"
+            git push
+          else
+            echo "No data changes to commit."
+          fi
+
+      # Uncomment after setting CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets:
+      # - name: Deploy to Cloudflare Pages
+      #   uses: cloudflare/wrangler-action@v3
+      #   with:
+      #     apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      #     accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      #     command: pages deploy dist --project-name=canada-violent-crime-map
