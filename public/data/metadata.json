@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-29T04:00:00Z",
+  "generatedAt": "2026-12-30T20:27:03.762Z",
   "nextScheduledSync": "2027-01-03T04:00:00Z",
   "scheduleCron": "0 4 * * 0 (Sundays 04:00 UTC)",
-  "datasetMode": "baseline_snapshot",
-  "note": "Baseline snapshot covering the top 500 Canadian municipalities. Municipal open-data portal endpoints and Statistics Canada tables are wired into scripts/ingest-weekly.mjs for weekly automated updates.",
+  "datasetMode": "live_verified_points",
+  "note": "All plotted incident points come directly from official police open-data feeds (Toronto TPS, Ottawa OPS, Montréal SPVM, Calgary CPS) with strict bounding-box validation and zero synthetic street jitter. Calgary points are official community centroids. Remaining municipalities in the top 500 are listed as non-address-corroborated until their open-data APIs are connected.",
   "totalCitiesTracked": 500,
-  "citiesWithPointFeeds": 94,
-  "citiesAggregateOnly": 406,
+  "citiesWithPointFeeds": 4,
+  "citiesAggregateOnly": 496,
   "sources": [
     {
       "id": "tps",
@@ -88,5 +88,6 @@
       "status": "aggregate_only",
       "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3510018001"
     }
-  ]
+  ],
+  "verifiedPointCount": 2197
 }

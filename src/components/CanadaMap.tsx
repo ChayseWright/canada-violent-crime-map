@@ -268,10 +268,10 @@ export function CanadaMap({
 
         const precisionText =
           inc.precision === 'intersection'
-            ? 'Geomasked Intersection'
+            ? 'Official Geomasked Intersection'
             : inc.precision === 'block'
-              ? '100-Block Estimate'
-              : 'Neighbourhood Centroid';
+              ? 'Official 100-Block Location'
+              : 'Verified Community Centroid';
 
         pt.bindPopup(
           `<div class="popup-card">

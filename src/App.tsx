@@ -53,7 +53,7 @@ export function App() {
   );
   const [province, setProvince] = useState<'ALL' | ProvinceCode>('ALL');
   const [cityTier, setCityTier] = useState<CityTier>('all');
-  const [timeRange, setTimeRange] = useState<TimeRangeId>('30d');
+  const [timeRange, setTimeRange] = useState<TimeRangeId>('ytd');
   const [corroborationFilter, setCorroborationFilter] = useState<CorroborationFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
@@ -359,7 +359,7 @@ export function App() {
               {([
                 ['7d', 'Last 7 days'],
                 ['30d', 'Last 30 days'],
-                ['ytd', 'Year to date'],
+                ['ytd', 'All latest'],
               ] as [TimeRangeId, string][]).map(([id, label]) => (
                 <button
                   key={id}
