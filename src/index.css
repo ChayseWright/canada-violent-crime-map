@@ -598,6 +598,76 @@ body,
   gap: 8px;
 }
 
+.overlay-pill-btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.overlay-pill-btn:hover {
+  background: var(--bg-subtle);
+}
+
+.overlay-pill-btn.active {
+  background: #7f1d1d;
+  border-color: #7f1d1d;
+  color: #ffffff;
+}
+
+.rate-ramp {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+  height: 10px;
+  margin-top: 6px;
+}
+
+.rate-ramp span {
+  display: block;
+  border-radius: 2px;
+}
+
+.rate-ramp-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.overlay-toggle-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+.overlay-toggle-card.active {
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
+.overlay-toggle-card input[type='checkbox'] {
+  margin: 2px 0 0;
+  accent-color: #991b1b;
+  cursor: pointer;
+}
+
 /* Selected City Inspector Panel */
 .city-inspector {
   position: absolute;

@@ -69,6 +69,7 @@ export function App() {
   const [ncDrawerOpen, setNcDrawerOpen] = useState(false);
   const [sourcesDrawerOpen, setSourcesDrawerOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [showPerCapitaOverlay, setShowPerCapitaOverlay] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -136,7 +137,7 @@ export function App() {
     });
   }, [uncorroborated, filteredCityIds, selectedTypes, timeRange, corroborationFilter]);
 
-  // 4. Aggregate totals & per-city stats
+  // 4. Aggregate totals & per-city stats (including rate per 100k residents)
   const { totalCorroborated, totalUncorroborated, cityStats, countsByType } = useMemo(() => {
     const stats = new Map<string, CityStat>();
     const byType = new Map<CrimeCategoryId, number>();
@@ -151,7 +152,7 @@ export function App() {
         s.corroborated += 1;
         s.total += 1;
       } else {
-        stats.set(inc.cityId, { corroborated: 1, uncorroborated: 0, total: 1 });
+        stats.set(inc.cityId, { corroborated: 1, uncorroborated: 0, total: 1, ratePer100k: 0 });
       }
     }
 
@@ -163,8 +164,13 @@ export function App() {
         s.uncorroborated += e.count;
         s.total += e.count;
       } else {
-        stats.set(e.cityId, { corroborated: 0, uncorroborated: e.count, total: e.count });
+        stats.set(e.cityId, { corroborated: 0, uncorroborated: e.count, total: e.count, ratePer100k: 0 });
       }
+    }
+
+    for (const [cityId, s] of stats.entries()) {
+      const city = cityById.get(cityId);
+      s.ratePer100k = city && city.population > 0 ? (s.total / city.population) * 100000 : 0;
     }
 
     return {
@@ -173,7 +179,7 @@ export function App() {
       cityStats: stats,
       countsByType: byType,
     };
-  }, [filteredIncidents, filteredUncorroborated]);
+  }, [filteredIncidents, filteredUncorroborated, cityById]);
 
   const grandTotal = totalCorroborated + totalUncorroborated;
   const uncorroboratedPct = grandTotal > 0 ? ((totalUncorroborated / grandTotal) * 100).toFixed(1) : '0.0';
@@ -421,6 +427,23 @@ export function App() {
                 <option value="uncorroborated">Non-Address-Corroborated Only</option>
               </select>
             </div>
+            <label
+              htmlFor="per-capita-overlay-checkbox"
+              className={`overlay-toggle-card ${showPerCapitaOverlay ? 'active' : ''}`}
+            >
+              <input
+                id="per-capita-overlay-checkbox"
+                type="checkbox"
+                checked={showPerCapitaOverlay}
+                onChange={(e) => setShowPerCapitaOverlay(e.target.checked)}
+              />
+              <span>
+                <strong style={{ display: 'block', lineHeight: 1.25 }}>Per-Capita Rate Overlay</strong>
+                <span style={{ fontSize: 11, color: '#64748b' }}>
+                  Color subdivisions by violent crime rate per 100k residents
+                </span>
+              </span>
+            </label>
           </div>
 
           {/* Violent Crime Types */}
@@ -519,6 +542,9 @@ export function App() {
               onSelectCity={(id) => setSelectedCityId(id)}
               focusTarget={focusTarget}
               showPointsAtLowZoom={corroborationFilter === 'corroborated'}
+              showPerCapitaOverlay={showPerCapitaOverlay}
+              onTogglePerCapitaOverlay={() => setShowPerCapitaOverlay((v) => !v)}
+              timeRangeLabel={timeRange === '7d' ? '7d' : timeRange === '30d' ? '30d' : 'YTD'}
             />
 
             {/* Selected City Inspector */}
@@ -562,6 +588,22 @@ export function App() {
                       <div className="mini-stat-val tabular" style={{ color: '#b45309' }}>
                         {selectedCityBreakdown.uncorroborated.toLocaleString()}
                       </div>
+                    </div>
+                  </div>
+
+                  <div
+                    className="mini-stat"
+                    style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
+                  >
+                    <div>
+                      <div className="mini-stat-label">Rate per Capita ({timeRange === '7d' ? '7d' : timeRange === '30d' ? '30d' : 'YTD'})</div>
+                      <div style={{ fontSize: 11, color: '#64748b', marginTop: 2 }}>
+                        Filtered total ÷ {selectedCity.population.toLocaleString()} residents
+                      </div>
+                    </div>
+                    <div className="mini-stat-val tabular" style={{ color: '#0f172a', marginTop: 0 }}>
+                      {(cityStats.get(selectedCity.id)?.ratePer100k ?? 0).toFixed(1)}
+                      <span style={{ fontSize: 11, fontWeight: 500, color: '#64748b', marginLeft: 3 }}>/100k</span>
                     </div>
                   </div>
 
